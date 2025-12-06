@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Save-and-Load-User-Notes</title>
+    <style>
+        body{
+            font-family:Arial, Helvetica, sans-serif ;
+            background: white;
+            padding: 25px;
+            justify-content: center;
+            display: flex;
+        }
+        .container{
+            background: whitesmoke;
+            padding: 20px;
+            width: 400px;
+            border-radius: 11px;
+            box-shadow: grey;
+        }
+        h2{
+            text-align: center;
+            color: rgb(152, 6, 6);
+        }
+        textarea{
+            width: 100%;
+            height: 100px;
+            padding: 9px;
+            border-radius: 7px;
+            border: 2px solid black;
+            font-size: 12px;
+            margin-top: 12px;
+            
+        }
+        .note{
+            background: whitesmoke;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 10px;
+            box-shadow: black;
+            border: 2px;
+
+        }
+        note-button{
+            margin-top{
+                margin-top: 10px;
+            }
+        }
+        button{
+            margin-top: 11px;
+            font-weight: bold;
+            cursor: pointer;
+            color: rgb(13, 2, 2);
+            border-radius: 5px;
+            background: yellow;
+            width: 100%;
+            padding: 5px;
+            transition: 1.05s;
+
+        }
+        button:hover{
+            background: papayawhip;
+        }
+
+
+    </style>
+    <script>
+        // loading the saved notes on the loaded page
+        window.onload=function(){
+            loadNotes();
+        };
+        //save notes into the local storage
+        function saveNotes(){
+            let notes=document.getElementById("notesArea").value.trim();
+            if(notes===""){
+                alert("please enter here some notes before saving");
+                return;
+            }
+            localStorage.setItem("savedNotes",notes);
+            alert("notes are saved successfully");
+        }
+        //load notes from the  local storage
+        function loadNotes(){
+            let saved=localStorage.getItem("savedNotes");
+            if(saved){
+                document.getElementById("notesArea").value=saved;
+
+            }
+        }
+        function clearNotes(){
+            localStorage.removeItem("savedNotes");
+            document.getElementById("notesArea").value="";
+            alert("Notes are cleared");
+        }
+
+
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h2 style="text-align: center;">User Notes(Local storage)</h2>
+
+        <textarea id="notesArea"  placeholder="Write your notes here.."></textarea>
+        <button onclick="saveNotes()">Save Notes </button>
+         <button onclick="loadNotes()">Load Notes</button>
+          <button onclick="clearNotes()">Clear Notes</button>
+    </div>
+</body>
+</html>
